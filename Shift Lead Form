@@ -1,0 +1,78 @@
+from docx import Document
+from docx.shared import Pt
+from docx.enum.text import WD_ALIGN_PARAGRAPH
+
+# Create the document
+doc = Document()
+
+# Add header text (black & white logo placeholder)
+header = doc.sections[0].header
+paragraph = header.paragraphs[0]
+paragraph.alignment = WD_ALIGN_PARAGRAPH.CENTER
+run = paragraph.add_run("PLATO'S CLOSET\nIncident Report Form — Shift Lead")
+run.bold = True
+run.font.size = Pt(14)
+
+doc.add_paragraph()
+
+# Shift Information Section
+doc.add_heading("Shift Information", level=2)
+doc.add_paragraph("Date of Incident: ______________________")
+doc.add_paragraph("Time of Incident: ______________________")
+doc.add_paragraph("Store Location: ________________________")
+doc.add_paragraph("Shift Lead on Duty: ____________________")
+doc.add_paragraph("Other Employees on Duty: _______________")
+
+# Incident Details Section
+doc.add_heading("Incident Details", level=2)
+doc.add_paragraph("Type of Incident (check all that apply):")
+incident_types = [
+    "Customer Issue / Complaint",
+    "Employee Issue / Behavior",
+    "Safety / Injury",
+    "Theft / Suspicious Activity",
+    "Register / Cash Issue",
+    "Facility / Equipment Problem",
+    "Other: _______________________________",
+]
+for item in incident_types:
+    doc.add_paragraph(f"☐ {item}")
+
+# Description
+doc.add_heading("Description of Incident", level=2)
+doc.add_paragraph(
+    "Provide a detailed description of what occurred (who was involved, what happened, where, and actions taken):\n\n"
+    + "______________________________________________________________________________\n" * 5
+)
+
+# Action Taken
+doc.add_heading("Action Taken by Shift Lead", level=2)
+doc.add_paragraph(
+    "Describe how the incident was handled or resolved:\n\n"
+    + "______________________________________________________________________________\n" * 3
+)
+
+# Follow-Up
+doc.add_heading("Follow-Up Needed", level=2)
+doc.add_paragraph("Does this require management follow-up? ☐ Yes ☐ No")
+doc.add_paragraph(
+    "If yes, describe what follow-up is needed:\n\n"
+    + "______________________________________________________________________________\n" * 2
+)
+
+# Witnesses
+doc.add_heading("Witnesses (if applicable)", level=2)
+table = doc.add_table(rows=2, cols=3)
+hdr_cells = table.rows[0].cells
+hdr_cells[0].text = "Name"
+hdr_cells[1].text = "Role (Employee/Customer)"
+hdr_cells[2].text = "Contact Info"
+
+# Sign-off
+doc.add_heading("Sign-Off", level=2)
+doc.add_paragraph("Shift Lead Signature: ________________________    Date: _____________")
+doc.add_paragraph("Manager Review Signature: ____________________    Date: _____________")
+
+# Save the file
+doc.save("Platos_Closet_Incident_Report_Form.docx")
+print("✅ Word document created: Platos_Closet_Incident_Report_Form.docx")
